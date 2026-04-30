@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sugo Premium Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">SUGO<span>PREMIUM</span></div>
+            <div class="header-tools">
+                <div class="coin-pill" onclick="openModal('recharge-modal')">
+                    <i class="fas fa-coins"></i>
+                    <span id="balance-display">1500</span>
+                    <div class="add-btn">+</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <section id="tab-home" class="view-tab active">
+                <div class="stories-wrapper">
+                    <div class="story-circle add">
+                        <div class="inner"><i class="fas fa-plus"></i></div>
+                        <span>Mi Momento</span>
+                    </div>
+                    <div id="stories-list" class="stories-list"></div>
+                </div>
+
+                <div class="category-nav">
+                    <button class="cat-item active">Para ti</button>
+                    <button class="cat-item">Cerca de ti</button>
+                    <button class="cat-item">VIP</button>
+                    <button class="cat-item">Nuevos</button>
+                </div>
+
+                <div class="users-grid" id="main-grid"></div>
+            </section>
+
+            <section id="tab-live" class="view-tab no-padding">
+                <div class="live-room">
+                    <video id="webcam" autoplay muted playsinline></video>
+                    
+                    <div class="live-header">
+                        <div class="host-pill">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Host">
+                            <div class="host-name">
+                                <strong>Sala de Mia</strong>
+                                <small>ID: 88412</small>
+                            </div>
+                        </div>
+                        <span class="live-badge">LIVE</span>
+                    </div>
+
+                    <div class="live-controls">
+                        <div class="live-chat" id="live-chat-box"></div>
+                        <div class="room-tools">
+                            <input type="text" placeholder="Di algo lindo..." id="chat-input">
+                            <div class="tool-btn gift" onclick="openModal('gift-modal')">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <div class="tool-btn heart" onclick="sendHeart()">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-profile" class="view-tab">
+                <div class="profile-card-main">
+                    <div class="avatar-box">
+                        <div class="ring-glow"></div>
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Avatar">
+                        <div class="rank-tag">VIP 4</div>
+                    </div>
+                    <h2>Walter Dev <i class="fas fa-check-circle verified-badge"></i></h2>
+                    <p class="user-handle">@walter_premium</p>
+                    
+                    <div class="profile-stats">
+                        <div class="stat"><strong>4.2k</strong><span>Diamantes</span></div>
+                        <div class="stat"><strong>850</strong><span>Seguidores</span></div>
+                        <div class="stat"><strong>12</strong><span>Nivel</span></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" onclick="switchTab('tab-home', this)">
+                <i class="fas fa-compass"></i><span>Explorar</span>
+            </button>
+            <button class="nav-btn">
+                <i class="fas fa-comment-alt"></i><span>Chat</span>
+            </button>
+            <button class="nav-btn live-action" onclick="switchTab('tab-live', this)">
+                <div class="center-circle"><i class="fas fa-video"></i></div>
+            </button>
+            <button class="nav-btn" onclick="switchTab('tab-profile', this)">
+                <i class="fas fa-user"></i><span>Perfil</span>
+            </button>
+        </nav>
+
+        <div id="gift-modal" class="modal-overlay" onclick="closeOnOverlay(event)">
+            <div class="bottom-sheet">
+                <div class="sheet-bar"></div>
+                <div class="sheet-title">Enviar Regalo</div>
+                <div class="gift-grid">
+                    <div class="gift-card" onclick="sendGift('Rosa', 10)">🌹<span>10</span></div>
+                    <div class="gift-card" onclick="sendGift('Bebida', 25)">🍹<span>25</span></div>
+                    <div class="gift-card" onclick="sendGift('Estrella', 50)">⭐<span>50</span></div>
+                    <div class="gift-card" onclick="sendGift('Diamante', 100)">💎<span>100</span></div>
+                    <div class="gift-card" onclick="sendGift('Corona', 500)">👑<span>500</span></div>
+                    <div class="gift-card" onclick="sendGift('Castillo', 1000)">🏰<span>1000</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="recharge-modal" class="modal-overlay" onclick="closeOnOverlay(event)">
+            <div class="bottom-sheet">
+                <div class="sheet-bar"></div>
+                <div class="sheet-title">Recargar Billetera</div>
+                <div class="action-list">
+                    <div class="action-item" onclick="recharge(100)">
+                        <div>100 🪙</div><div class="price-tag">$0.99</div>
+                    </div>
+                    <div class="action-item" onclick="recharge(500)">
+                        <div>500 🪙</div><div class="price-tag">$4.99</div>
+                    </div>
+                    <div class="action-item" onclick="recharge(1500)">
+                        <div>1500 🪙</div><div class="price-tag">$12.99</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="gift-anim-layer"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
